@@ -1,0 +1,20 @@
+# Backend
+event-booking-backend/node_modules/
+event-booking-backend/.env
+event-booking-backend/dist/
+event-booking-backend/*.log
+
+# Flutter
+event-booking-flutter/.dart_tool/
+event-booking-flutter/.flutter-plugins
+event-booking-flutter/.flutter-plugins-dependencies
+event-booking-flutter/.packages
+event-booking-flutter/.pub-cache/
+event-booking-flutter/.pub/
+event-booking-flutter/build/
+event-booking-flutter/.idea/
+event-booking-flutter/*.iml
+
+# OS
+.DS_Store
+*.log

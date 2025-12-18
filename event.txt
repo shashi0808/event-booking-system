@@ -1,0 +1,130 @@
+You are a senior full-stack engineer.
+
+Build a COMPLETE MVP for an Event Booking System using:
+- Flutter (frontend)
+- Node.js + Express (backend)
+- PostgreSQL
+- Prisma ORM
+
+IMPORTANT RULES (STRICT):
+- This is an MVP, not a full product
+- No payments
+- No third-party auth (use simple email-based user identification)
+- No microservices
+- No Redis, Kafka, queues, or extra tools
+- Focus on correctness, clarity, and real-world logic
+
+====================
+MVP FUNCTIONALITY
+====================
+
+1. Event Listing
+- Users can view a list of events
+- Each event shows:
+  - Title
+  - Date & time
+  - Total capacity
+  - Available seats
+
+2. Book Event
+- User books an event using their email
+- System must:
+  - Check if seats are available
+  - Prevent overbooking
+  - Reduce available seats by 1 on success
+
+3. Cancel Booking
+- User can cancel a booking
+- On cancel:
+  - Available seats increase by 1
+
+====================
+BACKEND REQUIREMENTS
+====================
+
+Tech:
+- Node.js
+- Express
+- PostgreSQL
+- Prisma
+
+Entities:
+
+Event
+- id
+- title
+- dateTime
+- capacity
+- availableSeats
+
+Booking
+- id
+- eventId
+- userEmail
+- createdAt
+
+APIs:
+- GET    /events
+- POST   /bookings
+- DELETE /bookings/:id
+
+CRITICAL LOGIC:
+- Booking creation and seat decrement MUST happen inside a database transaction
+- If availableSeats = 0, booking must fail
+- Use Prisma transaction (`prisma.$transaction`)
+- Explain in comments how concurrency safety is achieved
+
+RETURN BACKEND:
+- Prisma schema
+- Express app setup
+- Routes & controllers
+- Transaction-safe booking logic
+- Clear comments explaining business logic
+
+====================
+FRONTEND REQUIREMENTS
+====================
+
+Tech:
+- Flutter
+- Material 3
+- http package
+
+Screens:
+1. Event List Screen
+   - Card-based layout
+   - Event details
+   - Available seats
+   - "Book Now" button
+
+2. Booking Confirmation Dialog
+   - Event details
+   - Confirm / Cancel actions
+
+3. My Bookings Screen
+   - List of user bookings
+   - Cancel booking option
+
+UI REQUIREMENTS:
+- Clean, modern, minimal design
+- Proper spacing and typography
+- Reusable widgets
+- Clear loading & error states
+- No backend logic inside UI widgets
+
+RETURN FRONTEND:
+- Suggested Flutter folder structure
+- Screen widgets
+- Reusable components
+- API service class (http calls)
+- Models for Event and Booking
+- Comments where backend integration happens
+
+====================
+FINAL OUTPUT FORMAT
+====================
+1. Backend code (with explanations)
+2. Frontend Flutter code
+3. Short explanation of how the MVP works end-to-end
+4. Notes on how this avoids overbooking in real-world scenarios
+

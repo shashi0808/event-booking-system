@@ -1,0 +1,41 @@
+// Prisma Schema for Event Booking System MVP
+// Database: PostgreSQL
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Event entity - represents an event users can book
+model Event {
+  id             String    @id @default(uuid())
+  title          String
+  dateTime       DateTime
+  capacity       Int
+  availableSeats Int
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  // Relation: One event can have many bookings
+  bookings       Booking[]
+
+  @@index([dateTime])
+}
+
+// Booking entity - represents a user's booking for an event
+model Booking {
+  id        String   @id @default(uuid())
+  eventId   String
+  userEmail String
+  createdAt DateTime @default(now())
+
+  // Relation: Each booking belongs to one event
+  event     Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@index([userEmail])
+  @@index([eventId])
+}
